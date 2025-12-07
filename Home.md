@@ -7,7 +7,7 @@ Fast-FEM is a lightweight, high-performance finite element method (FEM) toolkit 
 - Home (this page)
 - Architecture & design — see the wiki pages for core modules and data structures
 - Examples — minimal end-to-end usage examples and sample problems
-- Compilation — build and packaging instructions for Linux and Windows: `Compilation.md`
+- [Compilation](Compilation.md) — build and packaging instructions for Linux and Windows
 
 ## Key features
 
