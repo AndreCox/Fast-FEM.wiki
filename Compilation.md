@@ -31,9 +31,9 @@ This page describes how to compile Fast-FEM on Linux and Windows, lists required
 ```bash
 sudo apt-get update
 sudo apt-get install -y build-essential cmake git \
-  libx11-dev libxrandr-dev libxcursor-dev libxi-dev libxext-dev \
-  libgl1-mesa-dev libudev-dev libopenal-dev libasound2-dev pkg-config \
-  libogg-dev libvorbis-dev libflac-dev libfreetype6-dev
+    libx11-dev libxrandr-dev libxcursor-dev libxi-dev libxext-dev \
+    libgl1-mesa-dev libudev-dev libopenal-dev libasound2-dev pkg-config \
+    libogg-dev libvorbis-dev libflac-dev libfreetype6-dev
 ```
 
 Notes:
@@ -52,6 +52,7 @@ cmake --build build --config Release -- -j$(nproc)
 3. Running the binary and resources:
 
 - After build, the produced executable is `build/main` (or `build/<config>/main` depending on platform). The CMakeLists copies `resources` to the executable folder during POST_BUILD; check `build/resources` or `build/<config>/resources`.
+- For details on running the application, see [[Running]].
 
 4. Debug build:
 
@@ -96,6 +97,7 @@ Notes:
 
 - If you installed additional packages via vcpkg (e.g., SFML, freetype), CMake should find these automatically when using the vcpkg toolchain file.
 - The GitHub Actions workflow included in this repo also uses vcpkg for Windows in a similar way.
+- For instructions on running the built executable, refer to [[Running]].
 
 Option B — MSYS2 (MinGW) (alternative):
 
@@ -114,6 +116,8 @@ pacman -S --needed mingw-w64-x86_64-toolchain mingw-w64-x86_64-sfml mingw-w64-x8
 cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release -- -j8
 ```
+
+- See [[Running]] for details on executing the application after build.
 
 ---
 
@@ -161,3 +165,5 @@ C:\\vcpkg\\vcpkg.exe install sfml:x64-windows libogg:x64-windows libvorbis:x64-w
 cmake -S . -B build -A x64 -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ```
+
+- For instructions on running the application after compilation, see [[Running]].
